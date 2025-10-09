@@ -1,16 +1,62 @@
-/* Base Styles (Desktop-first) */
+/* ===== Glass Variables ===== */
+$glass-fill: rgba(255, 255, 255, 0.12);
+$glass-strong: rgba(255, 255, 255, 0.18);
+$glass-border: rgba(255, 255, 255, 0.28);
+$ring: rgba(0, 180, 255, 0.25);
+$surface: 0 14px 40px rgba(10, 14, 34, 0.35);
+$soft: 0 10px 26px rgba(0, 0, 0, 0.28);
+$blur: 16px;
+
+/* ===== Section with liquid ambiance ===== */
 .featured-section {
+  position: relative;
+  isolation: isolate;
   padding: 80px 60px;
   text-align: center;
-  background-color: #f9fafb;
+  background: linear-gradient(180deg, rgba(8, 12, 24, 0.9), rgba(8, 12, 24, 0.98));
+  overflow: hidden;
+  border-radius: 6px;
+
+  /* animated liquid blobs with blurred gradients */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 70%;
+    z-index: -2;
+    background:
+      radial-gradient(40% 50% at 20% 30%, rgba(0, 160, 255, 0.35), transparent 60%),
+      radial-gradient(35% 45% at 80% 20%, rgba(0, 255, 200, 0.25), transparent 65%),
+      radial-gradient(50% 60% at 50% 90%, rgba(170, 0, 255, 0.22), transparent 60%);
+    filter: blur(70px) saturate(120%);
+    pointer-events: none;
+  }
+
+  &::after {
+    inset: auto -10% -20% -10%;
+    height: 60%;
+    opacity: 0.75;
+  }
 }
 
+/* Title sheen */
 .featured-section h2 {
-  font-size: 2.5rem;
-  margin-bottom: 40px;
-  color: #333;
+  text-align: center;
+  font-size: clamp(2rem, 2.5vw + 1rem, 3rem);
+  color: #0b1e38;
+  margin-bottom: 30px;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #6ee6ff, #9e7bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
+/* Grid layout retained */
 .car-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -18,27 +64,60 @@
   justify-items: center;
 }
 
+/* ===== Glass Cards ===== */
 .car-box {
   display: flex;
-  background-color: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 4px;
-  overflow: hidden;
   width: 100%;
   max-width: 500px;
-  transition: transform .3s ease, box-shadow .3s ease;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+
+  /* glass panel */
+  background: linear-gradient(180deg, $glass-strong, $glass-fill);
+  border: 1px solid $glass-border;
+  box-shadow: $surface;
+
+  backdrop-filter: blur($blur) saturate(140%);
+  -webkit-backdrop-filter: blur($blur) saturate(140%);
+
+  position: relative;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38), 0 0 0 6px $ring;
+    border-color: rgba(255, 255, 255, 0.36);
+  }
+
+  /* glossy highlight */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -25% -25% auto -25%;
+    height: 55%;
+    background: radial-gradient(60% 60% at 30% 20%, rgba(255,255,255,0.35), transparent 65%);
+    filter: blur(0px);
+    pointer-events: none;
+    opacity: 0.6;
+  }
 }
 
-.car-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-}
-
+/* Media image area with subtle mask */
 .car-img {
   flex-shrink: 0;
   width: 40%;
-  background-color: whitesmoke;
+  background: rgba(255,255,255,0.04);
   overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.0));
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
 }
 
 .car-img img {
@@ -46,113 +125,107 @@
   height: auto;
   display: block;
   transition: transform .3s ease;
+  will-change: transform;
 }
 
-.car-img:hover img {
-  transform: scale(1.1);
-}
+.car-box:hover .car-img img { transform: scale(1.06); }
 
+/* Content */
 .car-info {
   padding: 20px;
   text-align: left;
   flex: 1;
-  color: #f9fafb;
+  color: rgba(240, 245, 255, 0.92);
 }
 
 .car-info h3 {
   margin-top: 0;
   margin-bottom: 12px;
   font-size: 1.6rem;
-  color: #fff;
+  color: rgba(255, 255, 255, 0.98);
 }
 
 .car-info p {
   margin: 8px 0;
   font-size: 1rem;
-  color: #ccc;
+  color: rgba(220, 230, 255, 0.78);
 }
 
+/* ===== Glass Price Button ===== */
 .car-info button {
   margin-top: 16px;
   padding: 12px 28px;
-  background-color: #f0c140e1;
-  color: #fff;
-  font-weight: bold;
-  border: none;
-  border-radius: 4px;
+  font-weight: 700;
+  border: 1px solid $glass-border;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background-color .2s ease;
+
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.14));
+  color: #0a1020;
+  box-shadow: $soft;
+
+  backdrop-filter: blur(calc($blur * 0.7)) saturate(140%);
+  -webkit-backdrop-filter: blur(calc($blur * 0.7)) saturate(140%);
+
+  transition: transform .18s ease, box-shadow .18s ease, color .18s ease, background-color .18s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: radial-gradient(60% 60% at 50% 20%, rgba(255,255,255,0.6), transparent 55%);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.40), 0 0 0 6px $ring;
+  }
 }
 
-.car-info button:hover {
-  background-color: #0078d7;
-}
-
-/* Tablet (600px–1023px) */
+/* ===== Tablet ===== */
 @media (max-width: 1023px) {
-  .featured-section {
-    padding: 60px 40px;
-  }
-  .featured-section h2 {
-    font-size: 2.25rem;
-  }
+  .featured-section { padding: 60px 40px; }
+  .featured-section h2 { font-size: 2.25rem; }
   .car-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
   }
-  .car-box {
-    max-width: 400px;
-  }
-  .car-info h3 {
-    font-size: 1.4rem;
-  }
-  .car-info p {
-    font-size: 0.95rem;
-  }
-  .car-info button {
-    padding: 10px 24px;
-    font-size: 0.95rem;
-  }
+  .car-box { max-width: 420px; }
+  .car-info h3 { font-size: 1.4rem; }
+  .car-info p { font-size: 0.95rem; }
+  .car-info button { padding: 10px 24px; font-size: 0.95rem; }
 }
 
-/* Mobile (≤599px) */
+/* ===== Mobile ===== */
 @media (max-width: 599px) {
-  .featured-section {
-    padding: 40px 20px;
-  }
-  .featured-section h2 {
-    font-size: 1.75rem;
-    margin-bottom: 24px;
-  }
-  .car-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .car-box {
-    flex-direction: column;
-    max-width: 100%;
-  }
-  .car-img {
-    width: 100%;
-    height: auto;
-  }
-  .car-img img {
-    height: 200px;
-    object-fit: cover;
-  }
-  .car-info {
-    padding: 16px;
-  }
-  .car-info h3 {
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-  }
-  .car-info p {
-    font-size: 0.9rem;
-  }
+  .featured-section { padding: 40px 20px; }
+  .featured-section h2 { font-size: 1.75rem; margin-bottom: 40px; }
+  .car-grid { grid-template-columns: 1fr; gap: 20px; }
+  .car-box { flex-direction: column; max-width: 100%; }
+  .car-img { width: 100%; height: auto; }
+  .car-img img { height: 200px; object-fit: cover; }
+  .car-info { padding: 16px; }
+  .car-info h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .car-info p { font-size: 0.9rem; }
+  .car-info button { width: 100%; padding: 12px; font-size: 1rem; }
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .car-box:hover { transform: none; }
+  .car-box:hover .car-img img { transform: none; }
+}
+
+/* ===== Fallbacks if backdrop-filter unsupported ===== */
+@supports not (backdrop-filter: blur(1px)) {
+  .featured-section { background: #0f1324; }
+  .car-box,
   .car-info button {
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.14);
+    /* keep borders & shadows to preserve depth */
   }
 }

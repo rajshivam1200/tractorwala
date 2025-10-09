@@ -1,4 +1,6 @@
+// ...existing code...
 import { Component, HostListener, OnInit, AfterViewInit } from '@angular/core';
+
 
 @Component({
   selector: 'app-navbar',
@@ -11,6 +13,11 @@ export class NavbarComponent implements OnInit, AfterViewInit {
   scrollProgress = 0; // ✅ for progress bar
   roundedProgress = 0; // ✅ percentage for display
   activeSection: string = '';
+
+  // new: hide navbar on scroll
+  navHidden = false;
+  private lastScrollTop = 0;
+  private readonly hideThreshold = 100; // only start hiding after scrolling this far
 
   ngOnInit(): void {
     // Example initialization logic to avoid empty lifecycle method
@@ -37,6 +44,10 @@ export class NavbarComponent implements OnInit, AfterViewInit {
 
   toggleMobileMenu(): void {
     this.mobileMenuOpen = !this.mobileMenuOpen;
+    // ensure navbar visible while using mobile menu
+    if (this.mobileMenuOpen) {
+      this.navHidden = false;
+    }
   }
 
   toggleDropdown(event: Event): void {
@@ -44,14 +55,9 @@ export class NavbarComponent implements OnInit, AfterViewInit {
     this.dropdownOpen = !this.dropdownOpen;
   }
 
-// Detect clicks outside menu/dropdown
-// (Removed duplicate onWindowScroll implementation)
-
-
-  // ✅ Handle scroll for progress bar + active nav
+  // ✅ Handle scroll for progress bar + active nav + hide/show navbar
   @HostListener('window:scroll', [])
   onWindowScroll(): void {
-    // Progress bar calculation
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     this.scrollProgress = (scrollTop / scrollHeight) * 100;
@@ -67,6 +73,16 @@ export class NavbarComponent implements OnInit, AfterViewInit {
       }
     });
     this.activeSection = current;
+
+    // Hide/show navbar based on scroll direction
+    if (scrollTop > this.lastScrollTop && scrollTop > this.hideThreshold) {
+      // scrolling down
+      this.navHidden = true;
+    } else {
+      // scrolling up
+      this.navHidden = false;
+    }
+    this.lastScrollTop = Math.max(0, scrollTop);
   }
 
   // ✅ Utility for active nav item in template

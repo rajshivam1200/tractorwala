@@ -1,104 +1,139 @@
-.title {
-  font-size: 2rem;
-  margin-bottom: 40px;
-  color: #333;
+/* 🌊 Liquid Glass Vehicles Carousel */
+.carousel-wrapper {
+  padding: 40px 5%;
   text-align: center;
-  margin-top: 20px;
-  }
-
-.carousel-container {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
   overflow: hidden;
-  background-color: #f9fafbef;
-  padding: 20px;
+  position: relative;
+   }
+
+/* ✨ Title */
+.title {
+  font-size: clamp(2rem, 2.5vw + 1rem, 3rem);
+  background: linear-gradient(90deg, #00eaff, #0072ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
+  margin-bottom: 40px;
+  font-weight: 700;
 }
 
+/* 🧊 Carousel Container */
+.carousel-container {
+  position: relative;
+  max-width: 1200px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 🪞 Track */
 .carousel-track-container {
   overflow: hidden;
-  border-radius: 12px;
+  
 }
 
 .carousel-track {
   display: flex;
-  transition: transform 0.3s ease-in-out;
+  transition: transform 0.6s ease-in-out;
+  padding: 20px;
 }
 
+/* 💧 Cards */
 .card {
-  flex: 0 0 calc(25% - 20px); /* 4 per row desktop */
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  border-radius: 12px;
-  margin: 0 10px;
-  background: #fff;
-  padding: 15px;
-  text-align: left;
-  margin-bottom: 20px;
-  margin-top: 20px;
-  transition: transform 0.2s ease;
-}
+  flex: 0 0 calc(25% - 20px);
+  margin: 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 30px rgba(0, 255, 255, 0.05);
+  padding: 16px;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  position: relative;
 
-.card:hover {
- transform: translateY(0px) scale(1.03) rotateY(3deg);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 40px rgba(0, 255, 255, 0.16);
+  }
 }
 
 .card img {
   width: 100%;
-  border-radius: 8px;
-  margin-bottom: 8px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
 }
 
 .card h3 {
-  font-size: 18px;
-  margin-bottom: 5px;
-  color: #000; 
+  color: black;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
 }
 
 .card p {
-  font-size: 14px;
-  color: #444;
-  margin-bottom: 5px;
+  font-size: 0.95rem;
+  color: gray;
+  margin-bottom: 6px;
 }
 
 .card span {
-  font-size: 13px;
-  color: #777;
+  font-size: 0.85rem;
+  color: gray;
 }
 
+/* ⏩ Navigation Buttons */
 .carousel-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background:white;
-  border: none;
-  font-size: 20px;
+  background: rgba(119, 136, 153, 0.479);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  font-size: 24px;
   cursor: pointer;
-  padding: 8px 12px;
+  padding: 10px 14px;
   border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  color: #fff;
   z-index: 10;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(0, 200, 255, 0.3);
+    transform: translateY(-50%) scale(1.2);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  }
 }
 
-.carousel-btn.prev { left: 35px; }
-.carousel-btn.next { right: 35px; }
+.carousel-btn.prev { left: 15px; }
+.carousel-btn.next { right: 15px; }
 
-/* 📱 Responsive Breakpoints */
+/* 📱 Responsive */
 @media (max-width: 1200px) {
-  .card {
-    flex: 0 0 calc(50% - 20px); /* 2 per row */
-  }
+  .card { flex: 0 0 calc(50% - 20px); }
 }
 
 @media (max-width: 768px) {
-  .card {
-    flex: 0 0 calc(100% - 20px); /* 1 per row */
-  }
-  .carousel-btn {
-    font-size: 18px;
-    padding: 6px 10px;
-  }
-  .title {
-    font-size: 1.6rem;
-  }
+  .card { flex: 0 0 calc(100% - 20px); }
+  .carousel-btn { font-size: 18px; padding: 8px 10px; }
 }

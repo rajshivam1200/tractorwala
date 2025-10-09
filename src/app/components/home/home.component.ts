@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit } from '@angular/core';
 import { FooterComponent } from "../footer/footer.component";
 import { StatsComponent } from "../stats/stats.component";
 import { VehiclesComponent } from "../vehicles/vehicles.component";
@@ -16,6 +16,19 @@ import { TestimonialsComponent } from "../../testimonials/testimonials.component
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
   })
-export class HomeComponent {
+export class HomeComponent implements AfterViewInit {
+
+  // 🎬 Background Image Slider
+  ngAfterViewInit() {
+    const slides = document.querySelectorAll('.hero-slider .slide');
+    let current = 0;
+
+    setInterval(() => {
+      if (slides.length === 0) return;
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 5000); // ⏱ Change every 5 seconds
+  }
 
 }

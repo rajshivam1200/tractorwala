@@ -1,16 +1,18 @@
 <!-- Progress bar -->
-<div class="progress-container">
+<!-- Progress bar -->
+<div class="progress-container" [class.nav-hidden]="navHidden">
   <div class="progress-bar" [style.width.%]="scrollProgress"></div>
-  <span class="progress-percentage" [class.hidden]="scrollProgress < 5">
+  <span class="progress-percentage" [class.hidden]="scrollProgress < 1" [class.nav-hidden]="navHidden">
     {{ roundedProgress }}%
   </span>
 </div>
- <nav class="navbar">
+ <nav class="navbar" [class.nav-hidden]="navHidden">
         <div class="navbar-container">
             <!-- Logo/Icon -->
     <div class="navbar-logo">
         <a href="#"><img src="logo.png" alt="TractorWala Logo" class="logo"></a>
     </div>
+    
             <!-- Desktop Navigation -->
             <div class="navbar-menu">
                 <a href="#" class="nav-item">
@@ -67,14 +69,14 @@
 
             <!-- Mobile Menu -->
             <div class="mobile-menu">
-                <button class="mobile-toggle">
+                <button class="mobile-toggle" (click)="toggleMobileMenu()">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="4" x2="20" y1="6" y2="6"/>
                         <line x1="4" x2="20" y1="12" y2="12"/>
                         <line x1="4" x2="20" y1="18" y2="18"/>
                     </svg>
                 </button>
-                <div class="mobile-dropdown">
+                <div class="mobile-dropdown" [class.open]="mobileMenuOpen">
                     <a href="#" class="mobile-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>

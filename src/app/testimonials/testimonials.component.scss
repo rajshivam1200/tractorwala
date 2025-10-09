@@ -1,15 +1,26 @@
+/* wrapper */
 .testimonials {
-  min-height: 60vh;
   background: #f9fafb;
-  padding: 4rem 1rem;
   text-align: center;
+  /* responsive padding */
+  padding: clamp(1.5rem, 3.5vw, 4rem) clamp(0.75rem, 3vw, 1rem);
+  min-height: 60vh;
 }
 
+/* center content and limit width */
+.testimonials .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* header */
 .header h1 {
-  font-size: 2rem;
-  font-weight: bold;
+  font-weight: 700;
   color: #1f2937;
   margin-bottom: 0.5rem;
+  /* scale heading responsively */
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  line-height: 1.1;
 }
 
 .header .highlight {
@@ -17,61 +28,125 @@
 }
 
 .header p {
-  font-size: 1rem;
   color: #6b7280;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
 }
 
+/* grid - adjusts automatically based on available width */
 .grid {
   display: grid;
-  gap: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+  padding-top: 0.5rem;
 }
 
+/* card */
 .card {
   background: white;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--card-border);
   border-radius: 0.75rem;
-  padding: 1.5rem;
+  padding: clamp(0.85rem, 1.8vw, 1.5rem);
   text-align: left;
   box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform .18s ease, box-shadow .18s ease;
 }
 
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* stars */
 .stars {
   display: flex;
-  margin-bottom: 1rem;
+  gap: 0.35rem;
+  margin-bottom: clamp(0.6rem, 1.4vw, 1rem);
+  
 }
 
 .star {
-  width: 20px;
-  height: 20px;
-  fill: #facc15; /* yellow */
+  width: clamp(14px, 1.8vw, 20px);
+  height: clamp(14px, 1.8vw, 20px);
+  fill: #facc15;
+  flex: 0 0 auto;
 }
 
+/* quote */
 .quote {
   color: #374151;
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(0.8rem, 1.6vw, 1.5rem);
   line-height: 1.6;
+  font-size: clamp(0.95rem, 1.6vw, 1rem);
 }
 
+/* profile row */
 .profile {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
 }
 
+/* avatar */
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: clamp(32px, 4.2vw, 48px);
+  height: clamp(32px, 4.2vw, 48px);
   border-radius: 9999px;
-  margin-right: 0.75rem;
+  object-fit: cover;
 }
 
+/* name & role */
 .name {
   font-weight: 600;
-  color: #111827;
+   color: #111827;
+  font-size: clamp(0.95rem, 1.4vw, 1rem);
 }
 
 .role {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+ color: #6b7280;
+}
+
+/* small screens: allow profile to stack if needed */
+@media (max-width: 420px) {
+  .profile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    margin-bottom: 0.25rem;
+  }
+
+  .testimonials {
+    min-height: auto;
+  }
+}
+
+/* medium screens: slightly larger grid items */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .header p {
+    margin-bottom: 2rem;
+  }
+}
+
+/* large screens: comfortable spacing */
+@media (min-width: 1024px) {
+  .testimonials {
+    padding: 4.5rem 2rem;
+  }
+
+  .grid {
+    gap: 2.25rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
 }

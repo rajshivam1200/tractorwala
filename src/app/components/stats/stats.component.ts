@@ -9,7 +9,7 @@ import { Component, ElementRef, QueryList, ViewChildren, AfterViewInit } from '@
 export class StatsComponent implements AfterViewInit {
 
   @ViewChildren('statNumber') statNumbers!: QueryList<ElementRef>;
-  private readonly speed = 300; // Adjust speed for smooth animation
+  private readonly speed = 900; // Adjust speed for smooth animation
 
   ngAfterViewInit(): void {
     this.statNumbers.forEach((counter: ElementRef) => {
