@@ -1,0 +1,51 @@
+<section class="inventory">
+  <div class="header-row">
+    <div class="titles">
+      <h1>Available Cars</h1>
+      <p>Showing well-maintained second-hand cars from trusted local sellers.</p>
+    </div>
+
+    <div class="actions">
+      <input
+        type="search"
+        [(ngModel)]="searchQuery"
+        class="search"
+        placeholder="Search by model, year, fuel, ..."
+        aria-label="Search inventory"
+      />
+
+      <select [(ngModel)]="sortBy" class="sort">
+        <option value="newest">Sort: Newest</option>
+        <option value="oldest">Sort: Oldest</option>
+        <option value="priceLow">Price: Low → High</option>
+        <option value="priceHigh">Price: High → Low</option>
+      </select>
+
+      <a routerLink="/" class="back">Back to Home</a>
+    </div>
+  </div>
+
+  <div class="grid" *ngIf="displayedVehicles.length; else noResults">
+    <article class="card" *ngFor="let v of displayedVehicles">
+      <div class="image-wrap">
+        <img [src]="v.imageUrl" [alt]="v.title" />
+        <span class="year">{{ v.year }}</span>
+      </div>
+
+      <div class="body">
+        <h3 class="title">{{ v.title }}</h3>
+        <p class="meta">{{ formatKm(v.km) }} • {{ v.fuel }} • {{ v.condition }}</p>
+        <div class="footer">
+          <span class="price">{{ formatPrice(v.price) }}</span>
+          <button class="contact" type="button">Contact</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #noResults>
+    <div class="empty">
+      <p>No vehicles match your search.</p>
+    </div>
+  </ng-template>
+</section>
