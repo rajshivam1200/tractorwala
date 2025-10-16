@@ -15,14 +15,14 @@
     
             <!-- Desktop Navigation -->
             <div class="navbar-menu">
-                <a href="#" class="nav-item">
+                <a routerLink="/" class="nav-item">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                         <polyline points="9,22 9,12 15,12 15,22"/>
                     </svg>
                     <span>Home</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a routerLink="/" class="nav-item">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10V6c0-2-2-4-4-4H4c-2 0-4 2-4 4v10c0 .6.4 1 1 1h2"/>
                         <circle cx="7" cy="17" r="2"/>
@@ -31,7 +31,7 @@
                     </svg>
                     <span>Car</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a routerLink="/" class="nav-item">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="18.5" cy="17.5" r="3.5"/>
                         <circle cx="5.5" cy="17.5" r="3.5"/>
@@ -41,7 +41,7 @@
                     <span>Bike</span>
                 </a>
                 <div class="dropdown">
-                    <a href="#" class="nav-item dropdown-toggle">
+                    <a routerLink="/more" class="nav-item dropdown-toggle">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="1"/>
                             <circle cx="19" cy="12" r="1"/>
@@ -50,7 +50,7 @@
                         <span>More</span>
                     </a>
                 </div>
-                <a href="#" class="nav-item">
+                <a routerLink="/" class="nav-item">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
                         <path d="M9,9h6v6"/>
@@ -77,14 +77,14 @@
                     </svg>
                 </button>
                 <div class="mobile-dropdown" [class.open]="mobileMenuOpen">
-                    <a href="#" class="mobile-item">
+                    <a routerLink="/more" class="mobile-item" (click)="toggleMobileMenu()">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                             <polyline points="9,22 9,12 15,12 15,22"/>
                         </svg>
                         <span>Home</span>
                     </a>
-                    <a href="#" class="mobile-item">
+                <a routerLink="/" class="mobile-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10V6c0-2-2-4-4-4H4c-2 0-4 2-4 4v10c0 .6.4 1 1 1h2"/>
                             <circle cx="7" cy="17" r="2"/>
@@ -93,7 +93,7 @@
                         </svg>
                         <span>Car</span>
                     </a>
-                    <a href="#" class="mobile-item">
+                    <a routerLink="/" class="mobile-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="18.5" cy="17.5" r="3.5"/>
                             <circle cx="5.5" cy="17.5" r="3.5"/>
@@ -102,7 +102,7 @@
                         </svg>
                         <span>Bike</span>
                     </a>
-                    <a href="#" class="mobile-item">
+                    <a routerLink="/" class="mobile-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="1"/>
                             <circle cx="19" cy="12" r="1"/>
@@ -110,7 +110,7 @@
                         </svg>
                         <span>More</span>
                     </a>
-                    <a href="#" class="mobile-item">
+                    <a routerLink="/" class="mobile-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M9,9h6v6"/>
