@@ -1,0 +1,25 @@
+.more-hero { 
+  padding: 80px 20px; 
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  text-align: center;
+}
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 30px 20px;
+}
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.card h2 {
+  margin: 0 0 10px;
+}
+.card ul {
+  margin: 0;
+  padding-left: 18px;
+}

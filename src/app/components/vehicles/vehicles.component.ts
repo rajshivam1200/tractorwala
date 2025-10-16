@@ -2,6 +2,7 @@ import { AfterViewInit, Component } from '@angular/core';
 
 @Component({
   selector: 'app-vehicles',
+  standalone: true,
   templateUrl: './vehicles.component.html',
   styleUrls: ['./vehicles.component.scss']
 })
